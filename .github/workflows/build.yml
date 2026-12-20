@@ -23,8 +23,14 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Tải model ONNX
-        run: sh fetch_models.sh
+      - name: Giải nén mã nguồn
+        run: unzip -qo ChongNhinTrom_v60.zip
+
+      - name: Tải model ONNX (nếu thiếu)
+        run: |
+          if [ ! -f app/src/main/assets/yunet.onnx ] || [ ! -f app/src/main/assets/sface.onnx ]; then
+            sh fetch_models.sh
+          fi
 
       - name: Build APK debug
         run: gradle :app:assembleDebug --no-daemon
